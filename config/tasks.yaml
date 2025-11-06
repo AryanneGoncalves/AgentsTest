@@ -1,0 +1,20 @@
+coleta_de_dados_financeiros:
+  description: |
+    Coletar dados da {empresa}: preço, P/L, ROE, receita, dividendos, etc.
+  expected_output: Relatório em markdown com dados atualizados.
+  agent: julia___analista_de_dados_financeiros
+
+analise_de_sentimento_de_mercado:
+  description: |
+    Analisar notícias, relatórios e sentimento sobre {empresa}.
+  expected_output: Relatório de sentimento em markdown.
+  agent: pedro___analista_de_sentimento_de_mercado
+
+redacao_do_artigo_final:
+  description: |
+    Escrever artigo completo com análise e recomendação.
+  expected_output: Artigo jornalístico em markdown.
+  agent: key___jornalista_financeiro_senior
+  context:
+    - coleta_de_dados_financeiros
+    - analise_de_sentimento_de_mercado
